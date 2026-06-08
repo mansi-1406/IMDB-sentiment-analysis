@@ -21,7 +21,7 @@ def preprocess_text(text):
     text = re.sub('https?://\S+|www\.\S+', '', text) # Remove URLs
     text = re.sub('\d+', '', text) # Remove numbers
     text = text.translate(str.maketrans('', '', string.punctuation)) # Remove punctuation
-    tokens = word_tokenize(text) # Tokenize
+    tokens = text.split()
     stop_words = set(stopwords.words('english'))
     tokens = [word for word in tokens if word not in stop_words] # Remove stopwords
     return tokens

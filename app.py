@@ -24,7 +24,7 @@ def preprocess_text(text):
     text = re.sub(r'<.*?>', '', text) # Remove HTML tags
     text = re.sub(r'\d+', '', text) # Remove numbers (escaped backslashes for regex literal)
     text = text.translate(str.maketrans('', '', string.punctuation)) # Remove punctuation
-    tokens = word_tokenize(text) # Tokenize
+    tokens = text.split()
     stop_words = set(stopwords.words('english'))
     tokens = [word for word in tokens if word not in stop_words] # Remove stopwords
     return tokens
